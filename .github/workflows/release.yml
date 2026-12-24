@@ -188,8 +188,6 @@ jobs:
           -p:Version=$env:RELEASE_VERSION
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:PublishReadyToRun=true
-          -p:SentryOrg=${{ secrets.SENTRY_ORG }} -p:SentryProject=${{ secrets.SENTRY_PROJECT }}
-          -p:SentryUploadSymbols=true -p:SentryUploadSources=true
 
       - name: Post Build
         run: mv ./out/StabilityMatrix.Avalonia.exe ./out/${{ env.out-name }}
@@ -241,6 +239,7 @@ jobs:
 
   release-macos:
     name: Release (macos-arm64)
+    if: false
     env:
       platform-id: osx-arm64
       app-name: "Stability Matrix.app"
